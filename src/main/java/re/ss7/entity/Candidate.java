@@ -27,4 +27,10 @@ public class Candidate {
     @Column(name = "years_of_experience", nullable = false)
     private Integer yearsOfExperience;
 
+    @Column(nullable = false)
+    private String address;
+
+    @Column(length = 200)
+    private String bio;
+
 }

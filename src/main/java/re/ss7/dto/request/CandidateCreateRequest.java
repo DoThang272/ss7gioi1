@@ -22,4 +22,7 @@ public class CandidateCreateRequest {
     @NotNull(message = "Years of experience must not be null")
     @Min(value = 0, message = "Years of experience must be greater than or equal to 0")
     private Integer yearsOfExperience;
+
+    @NotBlank(message = "Address must not be blank")
+    private String address;
 }

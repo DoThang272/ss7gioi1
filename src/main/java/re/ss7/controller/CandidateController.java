@@ -4,11 +4,9 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import re.ss7.dto.request.CandidateCreateRequest;
+import re.ss7.dto.request.CandidateUpdateRequest;
 import re.ss7.dto.respose.ApiResponse;
 import re.ss7.dto.respose.CandidateResponse;
 import re.ss7.service.CandidateService;
@@ -31,5 +29,21 @@ public class CandidateController {
                 .build();
 
         return new ResponseEntity<>(apiResponse, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<ApiResponse<CandidateResponse>> updateCandidate(
+            @PathVariable Integer id,
+            @Valid @ModelAttribute CandidateUpdateRequest request
+    ) {
+        CandidateResponse response = candidateService.updateCandidate(id, request);
+
+        ApiResponse<CandidateResponse> apiResponse = ApiResponse.<CandidateResponse>builder()
+                .status("SUCCESS")
+                .message("Candidate updated successfully")
+                .data(response)
+                .build();
+
+        return new ResponseEntity<>(apiResponse, HttpStatus.OK);
     }
 }

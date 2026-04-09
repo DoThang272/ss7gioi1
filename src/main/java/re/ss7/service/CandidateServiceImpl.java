@@ -3,9 +3,11 @@ package re.ss7.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import re.ss7.dto.request.CandidateCreateRequest;
+import re.ss7.dto.request.CandidateUpdateRequest;
 import re.ss7.dto.respose.CandidateResponse;
 import re.ss7.entity.Candidate;
 import re.ss7.exception.ResourceAlreadyExistsException;
+import re.ss7.exception.ResourceNotFoundException;
 import re.ss7.repository.CandidateRepository;
 
 @Service
@@ -25,11 +27,25 @@ public class CandidateServiceImpl  implements CandidateService{
                 .email(request.getEmail().trim())
                 .age(request.getAge())
                 .yearsOfExperience(request.getYearsOfExperience())
+                .address(request.getAddress().trim())
                 .build();
 
         Candidate savedCandidate = candidateRepository.save(candidate);
 
         return mapToResponse(savedCandidate);
+    }
+
+    @Override
+    public CandidateResponse updateCandidate(Integer id, CandidateUpdateRequest request) {
+        Candidate candidate = candidateRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Candidate not found with id: " + id));
+
+        candidate.setAddress(request.getAddress().trim());
+        candidate.setBio(request.getBio());
+
+        Candidate updatedCandidate = candidateRepository.save(candidate);
+
+        return mapToResponse(updatedCandidate);
     }
 
     private CandidateResponse mapToResponse(Candidate candidate) {
@@ -39,6 +55,8 @@ public class CandidateServiceImpl  implements CandidateService{
                 .email(candidate.getEmail())
                 .age(candidate.getAge())
                 .yearsOfExperience(candidate.getYearsOfExperience())
+                .address(candidate.getAddress())
+                .bio(candidate.getBio())
                 .build();
     }
 }
