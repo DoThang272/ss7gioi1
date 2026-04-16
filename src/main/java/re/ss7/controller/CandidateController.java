@@ -6,16 +6,18 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import re.ss7.dto.request.CandidateCreateRequest;
-import re.ss7.dto.request.CandidateUpdateRequest;
+import re.ss7.dto.CandidateUpdateDTO;
 import re.ss7.dto.respose.ApiResponse;
 import re.ss7.dto.respose.CandidateResponse;
 import re.ss7.service.CandidateService;
 
 @RestController
-@RequestMapping("api/v1/candidates")
+@RequestMapping("/api/v1/candidates")
 @RequiredArgsConstructor
 public class CandidateController {
+
     private final CandidateService candidateService;
+
     @PostMapping
     public ResponseEntity<ApiResponse<CandidateResponse>> createCandidate(
             @Valid @RequestBody CandidateCreateRequest request
@@ -34,7 +36,7 @@ public class CandidateController {
     @PutMapping("/update/{id}")
     public ResponseEntity<ApiResponse<CandidateResponse>> updateCandidate(
             @PathVariable Integer id,
-            @Valid @ModelAttribute CandidateUpdateRequest request
+            @Valid @ModelAttribute CandidateUpdateDTO request
     ) {
         CandidateResponse response = candidateService.updateCandidate(id, request);
 

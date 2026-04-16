@@ -3,7 +3,7 @@ package re.ss7.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import re.ss7.dto.request.CandidateCreateRequest;
-import re.ss7.dto.request.CandidateUpdateRequest;
+import re.ss7.dto.CandidateUpdateDTO;
 import re.ss7.dto.respose.CandidateResponse;
 import re.ss7.entity.Candidate;
 import re.ss7.exception.ResourceAlreadyExistsException;
@@ -12,7 +12,7 @@ import re.ss7.repository.CandidateRepository;
 
 @Service
 @RequiredArgsConstructor
-public class CandidateServiceImpl  implements CandidateService{
+public class CandidateServiceImpl implements CandidateService {
 
     private final CandidateRepository candidateRepository;
 
@@ -27,16 +27,14 @@ public class CandidateServiceImpl  implements CandidateService{
                 .email(request.getEmail().trim())
                 .age(request.getAge())
                 .yearsOfExperience(request.getYearsOfExperience())
-                .address(request.getAddress().trim())
                 .build();
 
         Candidate savedCandidate = candidateRepository.save(candidate);
-
         return mapToResponse(savedCandidate);
     }
 
     @Override
-    public CandidateResponse updateCandidate(Integer id, CandidateUpdateRequest request) {
+    public CandidateResponse updateCandidate(Integer id, CandidateUpdateDTO request) {
         Candidate candidate = candidateRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Candidate not found with id: " + id));
 
@@ -44,7 +42,6 @@ public class CandidateServiceImpl  implements CandidateService{
         candidate.setBio(request.getBio());
 
         Candidate updatedCandidate = candidateRepository.save(candidate);
-
         return mapToResponse(updatedCandidate);
     }
 
